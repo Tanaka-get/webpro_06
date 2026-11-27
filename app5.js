@@ -49,13 +49,6 @@ app.get("/keiyo2/create", (req, res) => {
   res.redirect('/public/keiyo2_new.html');
 });
 
-app.get("/keiyo2/:number", (req, res) => {
-  // 本来ならここにDBとのやり取りが入る
-  const number = req.params.number;
-  const detail = station2[ number ];
-  res.render('keiyo2_detail', {id: number, data: detail} );
-});
-
 // Delete
 app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
@@ -63,6 +56,13 @@ app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   station2.splice( req.params.number, 1 );
   res.redirect('/keiyo2' );
+});
+
+app.get("/keiyo2/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_detail', {id: number, data: detail} );
 });
 
 // Create

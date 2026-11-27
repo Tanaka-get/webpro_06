@@ -12,10 +12,12 @@
       <% for( let row of data ) { %>
         <tr><td><%= row.id %></td>
         <td><%= row.code %></td>
-        <td><a href="/keiyo2/<%= number %>"><%= row.name %></a></td></tr>
+        <td><a href="/keiyo2/<%= number %>"><%= row.name %></a></td>
+        <td><a href="/keiyo2/delete/<%= number %>">削除</a></td></tr>
         <% number += 1 %>
       <% } %>
   </table>
   <a href="/keiyo2/create">追加</a>
+
 </body>
 </html>
