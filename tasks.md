@@ -21,6 +21,12 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
   - [ ] データ構造 :writing_hand:
   - [ ] リソース名ごとの機能の詳細 :writing_hand:
+- [ ] プログラム作成の作業
+  - [ ] 開発者向けの仕様書に沿って1つ目のシステムの開発 :thinking:
+  - [ ] システムの動作確認 :thinking:
+  - [ ] 2つ目3つ目も同様に作成 :thinking:
+  - [ ] システムの動作確認 :thinking:
+  - [ ] 仕様書とプログラムの調整 :thinking:
 - [ ] 管理者向けドキュメントの構成
   - [ ] インストールから起動までの手順確認 :computer:
   - [ ] インストール方法 :writing_hand:
