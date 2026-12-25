@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= meta.title %> - 一覧</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="/">トップ</a> 
+  </nav>
+  <main>
+    <h1><%= meta.title %></h1>
+    <p><a class="btn" href="<%= meta.basePath %>/create">新規追加</a></p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <% for (let col of meta.listColumns) { %>
+            <th><%= col.label %></th>
+          <% } %>
+        </tr>
+      </thead>
+      <tbody>
+        <% let number = 0; %>
+        <% for (let row of data) { %>
+          <tr>
+            <td><%= row.id %></td>
+            <% for (let col of meta.listColumns) { %>
+              <td>
+                <% if (col.isLink) { %>
+                  <a href="<%= meta.basePath %>/<%= number %>"><%= row[col.key] %></a>
+                <% } else { %>
+                  <%= row[col.key] %>
+                <% } %>
+              </td>
+            <% } %>
+          </tr>
+          <% number += 1; %>
+        <% } %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= meta.title %> - 削除確認</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <main>
+    <h1><%= meta.title %>（削除確認）</h1>
+    <p>以下のデータを本当に削除しますか？</p>
+    <table>
+      <tbody>
+        <tr><td>ID</td><td><%= data.id %></td></tr>
+        <% for (let field of meta.fields) { %>
+          <tr>
+            <td><%= field.label %></td>
+            <td><%= data[field.key] %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <form action="<%= meta.basePath %>/delete/<%= id %>" method="POST" class="actions">
+      <input class="btn btn-danger" type="submit" value="削除する">
+      <a class="btn btn-sub" href="<%= meta.basePath %>/<%= id %>">キャンセル</a>
+    </form>
+  </main>
+</body>
+</html>

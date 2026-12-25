@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= meta.title %> - 編集</title>
+  <link rel="stylesheet" href="/public/report.css">
+</head>
+<body>
+  <main>
+    <h1><%= meta.title %>（編集：ID <%= data.id %>）</h1>
+    <form action="<%= meta.basePath %>/update/<%= id %>" method="POST">
+      <table>
+        <tbody>
+          <% for (let field of meta.fields) { %>
+            <tr>
+              <th><label for="<%= field.key %>"><%= field.label %></label></th>
+              <td>
+                <input
+                  type="<%= field.type %>"
+                  name="<%= field.key %>"
+                  id="<%= field.key %>"
+                  value="<%= data[field.key] %>"
+                  <% if (field.step) { %>step="<%= field.step %>"<% } %>
+                  <%= field.required ? "required" : "" %>
+                >
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+      <div class="actions">
+        <input class="btn" type="submit" value="更新">
+        <a class="btn btn-sub" href="<%= meta.basePath %>/<%= id %>">詳細に戻る</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
